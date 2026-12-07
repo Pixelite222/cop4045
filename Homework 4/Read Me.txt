@@ -1,1 +1,6 @@
+Firstly, I got a new PC this semester as the PC I was working on died on me.  
+I can't turn it on anymore and as such can't really push from the same source I had before
+This may be causing some weird ordering issue on the github as far as folders
+
+Also for problem 3:
 P3 is the edited animation python file, I included the original to show the differences easier
