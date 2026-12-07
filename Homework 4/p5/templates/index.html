@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+    <h1>Comment Board</h1>
+</header>
+
+<section class="comment-form" aria-labelledby="new-comment-heading">
+    <h2 id="new-comment-heading">Add a comment</h2>
+
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% if not session.get('username') %}
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" maxlength="100" required
+               value="{{ request.form.get('username', '') }}">
+        {% else %}
+        <p>Posting as <strong>{{ session.username }}</strong></p>
+        {% endif %}
+
+        <label for="comment">Comment</label>
+        <textarea id="comment" name="comment" rows="5" maxlength="2000" required>{{ request.form.get('comment', '') }}</textarea>
+
+        <button type="submit">Post comment</button>
+    </form>
+</section>
+
+<section class="search-form" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search comments</h2>
+    <form action="{{ url_for('index') }}" method="post">
+        <label for="search-text">Text in comment</label>
+        <input id="search-text" name="search_text" type="text" maxlength="200"
+               value="{{ request.args.get('text', '') }}">
+
+        <label for="search-username">Author username</label>
+        <input id="search-username" name="search_username" type="text" maxlength="100"
+               value="{{ request.args.get('username', '') }}">
+
+        <button type="submit" name="search" value="1">Search</button>
+    </form>
+</section>
+
+<section class="comments" aria-labelledby="comments-heading">
+    <h2 id="comments-heading">Comments</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Username</th>
+                    <th scope="col">Date and time</th>
+                    <th scope="col">Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if comments %}
+                {% for comment in comments %}
+                <tr>
+                    <td>{{ comment.username }}</td>
+                    <td><time>{{ comment.datetime }}</time></td>
+                    <td class="comment-text">{% for part, is_hashtag in comment_parts(comment.comment) %}{% if is_hashtag %}<span class="hashtag">{{ part }}</span>{% else %}{{ part }}{% endif %}{% endfor %}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty">No comments yet.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

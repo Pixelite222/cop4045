@@ -1,0 +1,1 @@
+P3 is the edited animation python file, I included the original to show the differences easier

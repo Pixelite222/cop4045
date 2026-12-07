@@ -1,0 +1,165 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #1f2933;
+}
+
+.container {
+    width: min(760px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+.site-footer {
+    margin-top: 28px;
+    color: #66727d;
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.page-header,
+.comment-form,
+.comment,
+.table-wrapper {
+    background: #ffffff;
+    border: 1px solid #dfe3e6;
+    border-radius: 8px;
+}
+
+.page-header {
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.search-header h1 {
+    margin: 0;
+}
+
+.back-button {
+    padding: 9px 14px;
+    border: 1px solid #245ea8;
+    border-radius: 5px;
+    color: #245ea8;
+    text-decoration: none;
+}
+
+.page-header h1,
+.comment-form h2,
+.comments h2 {
+    margin-top: 0;
+}
+
+.comment-form {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.comment-form form,
+.search-form form {
+    display: grid;
+    gap: 8px;
+}
+
+.comment-form input,
+.comment-form textarea,
+.search-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9c2c9;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.comment-form textarea {
+    resize: vertical;
+}
+
+.comment-form button,
+.search-form button {
+    justify-self: start;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 5px;
+    background: #245ea8;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.comment-form button:hover,
+.search-form button:hover {
+    background: #1b4c88;
+}
+
+.search-form {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #dfe3e6;
+    border-radius: 8px;
+}
+
+.error {
+    color: #a61919;
+}
+
+.comments {
+    display: grid;
+    gap: 12px;
+}
+
+.comments h2 {
+    margin-bottom: 4px;
+}
+
+.empty {
+    color: #66727d;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #dfe3e6;
+    text-align: left;
+    vertical-align: top;
+}
+
+.comment-text {
+    white-space: pre-wrap;
+}
+
+.hashtag {
+    color: #168ac4;
+}
+
+th {
+    background: #f8fafb;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Search Comments{% endblock %}
+
+{% block content %}
+<header class="page-header search-header">
+    <h1>Search Comments</h1>
+    <a class="back-button" href="{{ url_for('index') }}">Back to comment board</a>
+</header>
+
+<section class="search-form" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search again</h2>
+    <form action="{{ url_for('search') }}" method="post">
+        <label for="search-text">Text in comment</label>
+        <input id="search-text" name="search_text" type="text" maxlength="200"
+               value="{{ text }}">
+
+        <label for="search-username">Author username</label>
+        <input id="search-username" name="search_username" type="text" maxlength="100"
+               value="{{ username }}">
+
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="comments" aria-labelledby="results-heading">
+    <h2 id="results-heading">Search results</h2>
+
+    {% if text or username %}
+    <p class="search-summary">
+        {% if text %}Text: <strong>{{ text }}</strong>{% endif %}
+        {% if text and username %} &nbsp;|&nbsp; {% endif %}
+        {% if username %}Author: <strong>{{ username }}</strong>{% endif %}
+    </p>
+    {% endif %}
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Username</th>
+                    <th scope="col">Date and time</th>
+                    <th scope="col">Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if results %}
+                {% for comment in results %}
+                <tr>
+                    <td>{{ comment.username }}</td>
+                    <td><time>{{ comment.datetime }}</time></td>
+                    <td class="comment-text">{% for part, is_hashtag in comment_parts(comment.comment) %}{% if is_hashtag %}<span class="hashtag">{{ part }}</span>{% else %}{{ part }}{% endif %}{% endfor %}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="3" class="empty">No matching comments found.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
